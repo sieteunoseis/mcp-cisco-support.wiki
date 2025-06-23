@@ -2,27 +2,45 @@
 
 This guide provides practical search strategies for the Cisco Support MCP Server, based on real-world usage patterns and analysis. Use these examples to get the most effective results from the bug database.
 
+## 🆕 NEW in v1.9.5: Version Parameter Support
+
+The `multi_severity_search` tool now supports a `version` parameter for **much more precise version-specific bug searches**!
+
+**✅ PROVEN WORKING Example**:
+```bash
+Tool: multi_severity_search
+search_term: "Cisco Unified Communications Manager (CallManager)"
+search_type: "keyword"
+max_severity: 1
+version: "12.5"
+```
+
+**Benefits**: More accurate results, fewer false positives, version-specific bug discovery!
+
 ## 🎯 Quick Start Strategies
 
 ### High-Severity Bug Search
 ```bash
-# For immediate incident response - Option 1: Technical ID
+# For immediate incident response - Option 1: Technical ID with version
 Tool: multi_severity_search
 search_term: "ISR4431"
 search_type: "keyword" 
 max_severity: 3
+version: "17.9.6"
 
 # Alternative Option 2: Full product series name (broader coverage)
 Tool: multi_severity_search
 search_term: "Cisco 4000 Series Integrated Services Routers"
-search_type: "keyword" 
+search_type: "product_series" 
 max_severity: 3
+version: "17.9.6"
 
 # Alternative Option 3: Short model number (fastest search)
 Tool: multi_severity_search
 search_term: "4431"
 search_type: "keyword" 
 max_severity: 3
+version: "17.9.6"
 ```
 
 **When to Use Each Option**:
@@ -30,7 +48,31 @@ max_severity: 3
 - **Option 2** (`Cisco 4000 Series...`): Broadest coverage, finds cross-platform issues  
 - **Option 3** (`4431`): Fastest search, may include false positives from other product lines
 
-### Product Series Search (NEW - Supports Full Names!)
+### Version-Specific Critical Bug Search (NEW v1.9.5+)
+```bash
+# ✅ PROVEN WORKING: Cisco Unified Communications Manager (CallManager)
+Tool: multi_severity_search
+search_term: "Cisco Unified Communications Manager (CallManager)"
+search_type: "keyword"
+max_severity: 1
+version: "12.5"
+
+# Alternative: Product series approach for comprehensive results
+Tool: multi_severity_search
+search_term: "Cisco Unified Communications Manager (CallManager)"
+search_type: "product_series"
+max_severity: 1
+version: "12.5"
+
+# ISR Router example with version
+Tool: multi_severity_search
+search_term: "ISR4431"
+search_type: "keyword"
+max_severity: 1
+version: "17.9.6"
+```
+
+### Product Series Search (Traditional Method)
 ```bash
 # Example 1: Using full product series name with version (Cisco API format - no leading zeros)
 Tool: search_bugs_by_product_series_affected
@@ -198,19 +240,50 @@ affected_releases: "17.06.05"
 
 **Product Series**: `"Cisco Unified Communications Manager (CallManager)"`
 **Product Variations**: `CUCM` → `CallManager` → `Unified Communications Manager`
+**Common Versions**: `15.0`, `14.0`, `12.5`, `11.5`, `10.5`
 
-**Effective Searches**:
+**✅ Recommended Searches (v1.9.5+)**:
 ```bash
-# Product series with version
+# ✅ PROVEN: Multi-severity search with version (most effective)
+Tool: multi_severity_search
+search_term: "Cisco Unified Communications Manager (CallManager)"
+search_type: "keyword"
+max_severity: 1
+version: "12.5"
+
+# Alternative: Product series approach for comprehensive coverage
+Tool: multi_severity_search
+search_term: "Cisco Unified Communications Manager (CallManager)"
+search_type: "product_series"
+max_severity: 3
+version: "12.5"
+
+# Version comparison for upgrade planning
+Tool: multi_severity_search
+search_term: "CallManager"
+search_type: "keyword"
+max_severity: 2
+version: "15.0"
+```
+
+**Traditional Methods**:
+```bash
+# Product series with version (traditional)
 Tool: search_bugs_by_product_series_affected
 product_series: "Cisco Unified Communications Manager (CallManager)"
 affected_releases: "12.5"
 
-# Alternative keyword search
+# Keyword-based search for specific issues
 Tool: progressive_bug_search
 primary_search_term: "CallManager database replication"
 severity_range: "high"
 ```
+
+**💡 CallManager Tips**:
+- **Use version parameter**: Much more precise than generic searches
+- **Version format**: Use simple format (`12.5`, `14.0`, `15.0`) not full patch versions
+- **Keyword vs Product Series**: Keyword search works well for CallManager names
+- **Common Issues**: Database replication, cluster communication, phone registration
 
 ## 🚀 Enhanced Search Tools (v1.9.0)
 
@@ -260,11 +333,18 @@ analysis_focus: "incident_response"
 
 ### ✅ Most Effective Approaches
 
-1. **Use product series search for full product names**
-2. **Start with comprehensive analysis for unknown situations**
-3. **Use progressive search when exact searches fail**
-4. **Try multiple severity levels for critical issues**
-5. **Combine different search approaches**
+1. **Use multi_severity_search with version parameter for version-specific issues (v1.9.5+)**
+2. **Use product series search for full product names**
+3. **Start with comprehensive analysis for unknown situations**
+4. **Use progressive search when exact searches fail**
+5. **Try multiple severity levels for critical issues**
+6. **Combine different search approaches**
+
+**🆕 Version Parameter Benefits (v1.9.5+)**:
+- ✅ **More Precise Results**: Get bugs specific to your software version
+- ✅ **Better Performance**: Reduced false positives and irrelevant results
+- ✅ **Proven Working**: Successfully tested with CallManager 12.5, ISR 17.9.6
+- ✅ **Multiple Search Types**: Works with both keyword and product_series searches
 
 ### 🎯 Product Name vs. Product ID Best Practice
 
