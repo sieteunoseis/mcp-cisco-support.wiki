@@ -15,10 +15,10 @@ max_severity: 3
 
 ### Product Series Search (NEW - Supports Full Names!)
 ```bash
-# Using full product series name with version
+# Using full product series name with version (Cisco API format - no leading zeros)
 Tool: search_bugs_by_product_series_affected
 product_series: "Cisco 4000 Series Integrated Services Routers"
-affected_releases: "17.09.06"
+affected_releases: "17.9.6"
 ```
 
 ### Product-Specific Investigation
@@ -99,6 +99,20 @@ This means you can use:
 - `"Cisco 4000 Series Integrated Services Routers"`
 - `"Cisco Catalyst 9200 Series"`  
 - `"Cisco ASR 1000 Series"`
+
+### ⚠️ **CRITICAL: Version Format Requirements**
+
+**✅ Correct Format (No Leading Zeros)**:
+- `17.9.6` ✅ **WORKS**
+- `15.1.4` ✅ **WORKS**  
+- `16.12.5` ✅ **WORKS**
+
+**❌ Incorrect Format (With Leading Zeros)**:
+- `17.09.06` ❌ **Returns no results**
+- `15.01.04` ❌ **Returns no results**
+- `16.12.05` ❌ **Returns no results**
+
+**Auto-Conversion**: The enhanced tools (v1.9.1+) now automatically convert `17.09.06` → `17.9.6` format.
 
 ### ❌ **Product Name Endpoint Requires Technical IDs**
 
