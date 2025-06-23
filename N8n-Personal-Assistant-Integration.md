@@ -377,6 +377,24 @@ If your MCP server requires authentication:
      - Ensure MCP server is accessible from N8n instance
      - Test SSE endpoint manually: `curl -H "Authorization: Bearer YOUR_TOKEN" http://biccapps01.ohsu.edu:3100/sse`
 
+8. **SSE Timeout Errors (Body Timeout Error)**:
+   - **Symptoms**: `SseError: SSE error: TypeError: terminated: Body Timeout Error`
+   - **Cause**: Network timeout, connection instability, or server overload
+   - **Server-Side Fixes** (v1.9.4+):
+     - Added automatic heartbeat every 30 seconds to keep connections alive
+     - Improved timeout handling with 2-minute connection timeout
+     - Enhanced error logging with detailed error information
+     - Graceful connection cleanup on errors
+   - **Client-Side Solutions**:
+     - **Restart N8n Workflow**: Stop and restart the workflow to re-establish connection
+     - **Check Network Stability**: Ensure stable network connection between N8n and MCP server
+     - **Increase Timeout**: If possible, increase timeout settings in N8n MCP Client Tool
+     - **Monitor Server Load**: Check if MCP server is under heavy load
+   - **Prevention**:
+     - Use latest mcp-cisco-support version (1.9.4+) with improved timeout handling
+     - Monitor server logs for connection patterns and errors
+     - Consider load balancing if running multiple N8n instances
+
 2. **MCP Tools Not Available in N8n**:
    - **Symptoms**: N8n shows empty tool list or "no tools available"
    - **Cause**: SSE connection not establishing properly
