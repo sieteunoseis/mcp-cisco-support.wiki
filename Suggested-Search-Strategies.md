@@ -32,10 +32,15 @@ max_severity: 3
 
 ### Product Series Search (NEW - Supports Full Names!)
 ```bash
-# Using full product series name with version (Cisco API format - no leading zeros)
+# Example 1: Using full product series name with version (Cisco API format - no leading zeros)
 Tool: search_bugs_by_product_series_affected
 product_series: "Cisco 4000 Series Integrated Services Routers"
 affected_releases: "17.9.6"
+
+# Example 2: Cisco Unified Communications Manager
+Tool: search_bugs_by_product_series_affected
+product_series: "Cisco Unified Communications Manager (CallManager)"
+affected_releases: "12.5"
 ```
 
 ### Product-Specific Investigation
@@ -116,6 +121,7 @@ This means you can use:
 - `"Cisco 4000 Series Integrated Services Routers"`
 - `"Cisco Catalyst 9200 Series"`  
 - `"Cisco ASR 1000 Series"`
+- `"Cisco Unified Communications Manager (CallManager)"`
 
 ### ⚠️ **CRITICAL: Version Format Requirements**
 
@@ -186,6 +192,24 @@ severity_range: "high"
 Tool: search_bugs_by_product_series_affected
 product_series: "Cisco ASR 1000 Series"
 affected_releases: "17.06.05"
+```
+
+### Unified Communications Manager
+
+**Product Series**: `"Cisco Unified Communications Manager (CallManager)"`
+**Product Variations**: `CUCM` → `CallManager` → `Unified Communications Manager`
+
+**Effective Searches**:
+```bash
+# Product series with version
+Tool: search_bugs_by_product_series_affected
+product_series: "Cisco Unified Communications Manager (CallManager)"
+affected_releases: "12.5"
+
+# Alternative keyword search
+Tool: progressive_bug_search
+primary_search_term: "CallManager database replication"
+severity_range: "high"
 ```
 
 ## 🚀 Enhanced Search Tools (v1.9.0)
