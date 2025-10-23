@@ -20,7 +20,7 @@
 
 ## Project Status
 
-**Current Version:** 1.12.0 (October 2025)
+**Current Version:** 1.13.0 (October 2025)
 
 **Status:** ✅ Production Ready
 
@@ -46,18 +46,29 @@
 |---------|--------|-------------|
 | **Tools** | ✅ Implemented | 56 tools across all Cisco Support APIs |
 | **Prompts** | ✅ Implemented | 11 pre-built workflow templates |
-| **Resources** | ✅ Implemented ✨ NEW | Structured data access via URIs |
+| **Resources** | ✅ Implemented | Structured data access via URIs |
 | **Ping** | ✅ Implemented | Connectivity and health checks |
 | **ElicitationRequest** | ✅ Experimental | Dynamic user interaction (limited client support) |
-| **Progress Notifications** | 🔄 Planned | Real-time operation updates |
+| **Progress Notifications** | ✅ Implemented ✨ NEW | Real-time operation updates for long-running tools |
 | **Sampling** | 🔄 Planned | Server-initiated LLM requests |
 | **Logging** | 🔄 Planned | MCP-compliant structured logging |
 
 ---
 
-## What's New in v1.12.0
+## What's New in v1.13.0
 
-### MCP Resources ✨ NEW
+### Progress Notifications ✨ NEW
+- **Real-Time Updates:** See live progress for long-running operations
+- **3 Enhanced Tools:** `multi_severity_search` (3 steps), `comprehensive_analysis` (5 steps), `compare_software_versions` (6 steps)
+- **MCP Protocol Compliant:** Uses `notifications/progress` per MCP spec 2025-06-18
+- **Graceful Degradation:** Works seamlessly even if client doesn't support progress
+- **Zero Overhead:** Only sends notifications when `progressToken` is provided
+
+[Learn more about Progress Notifications →](Progress-Notifications)
+
+### Previous Features (v1.12.0)
+
+**MCP Resources**
 - **Static Resources:** Pre-defined datasets (recent bugs, advisories, etc.)
 - **Resource Templates:** Dynamic URI patterns for any bug/product/CVE
 - **50% Fewer API Calls:** Client-side caching and proactive fetching
