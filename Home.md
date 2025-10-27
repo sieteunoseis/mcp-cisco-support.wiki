@@ -20,7 +20,7 @@
 
 ## Project Status
 
-**Current Version:** 1.13.0 (October 2025)
+**Current Version:** 1.14.0 (October 2025)
 
 **Status:** ✅ Production Ready
 
@@ -38,31 +38,40 @@
 | **RMA** | ✅ Complete | 3 | Return Merchandise Authorization tracking |
 | **Smart Bonding** | ⚠️ Experimental | 8 | Smart Bonding ticket lifecycle management (UNTESTED) |
 
-**Total:** 56 MCP tools across 9 Cisco Support APIs
+**Total:** 61 MCP tools across 9 Cisco Support APIs (56 standard + 5 AI-powered)
 
 ### MCP Features Implemented
 
 | Feature | Status | Description |
 |---------|--------|-------------|
-| **Tools** | ✅ Implemented | 56 tools across all Cisco Support APIs |
+| **Tools** | ✅ Implemented | 61 tools (56 standard + 5 AI-powered via sampling) |
 | **Prompts** | ✅ Implemented | 11 pre-built workflow templates |
 | **Resources** | ✅ Implemented | Structured data access via URIs |
 | **Ping** | ✅ Implemented | Connectivity and health checks |
+| **Sampling** | ✅ Implemented ✨ NEW | 5 AI-powered tools using MCP sampling |
+| **Progress Notifications** | ✅ Implemented | Real-time operation updates for long-running tools |
 | **ElicitationRequest** | ✅ Experimental | Dynamic user interaction (limited client support) |
-| **Progress Notifications** | ✅ Implemented ✨ NEW | Real-time operation updates for long-running tools |
-| **Sampling** | 🔄 Planned | Server-initiated LLM requests |
 | **Logging** | 🔄 Planned | MCP-compliant structured logging |
 
 ---
 
-## What's New in v1.13.0
+## What's New in v1.14.0
 
-### Progress Notifications ✨ NEW
+### MCP Sampling - AI-Powered Tools ✨ NEW
+- **5 AI-Powered Tools:** Natural language processing and intelligent analysis
+- **Zero Server Keys:** Server never needs LLM API credentials
+- **Client Control:** Client chooses models and manages costs
+- **Smart Features:** Product resolution, bug categorization, upgrade risk analysis, bug summarization, query parsing
+- **Graceful Fallback:** Works even when sampling is unavailable
+
+[Learn more about MCP Sampling →](MCP-Sampling)
+
+### Previous Features (v1.13.0)
+
+**Progress Notifications**
 - **Real-Time Updates:** See live progress for long-running operations
 - **3 Enhanced Tools:** `multi_severity_search` (3 steps), `comprehensive_analysis` (5 steps), `compare_software_versions` (6 steps)
 - **MCP Protocol Compliant:** Uses `notifications/progress` per MCP spec 2025-06-18
-- **Graceful Degradation:** Works seamlessly even if client doesn't support progress
-- **Zero Overhead:** Only sends notifications when `progressToken` is provided
 
 [Learn more about Progress Notifications →](Progress-Notifications)
 
@@ -100,7 +109,9 @@
 
 ### Core Features
 
-- [MCP Resources](MCP-Resources) ✨ NEW - Resource URIs, templates, and usage guide
+- [MCP Sampling](MCP-Sampling) ✨ NEW - AI-powered tools using MCP sampling
+- [MCP Resources](MCP-Resources) - Resource URIs, templates, and usage guide
+- [Progress Notifications](Progress-Notifications) - Real-time updates for long operations
 - [Suggested Search Strategies](Suggested-Search-Strategies) - Best practices for bug searches
 - [Security Guide](Security-Guide) - Authentication, Bearer tokens, security best practices
 
@@ -134,6 +145,7 @@
 
 ### 🔍 Comprehensive Search
 - 14 bug search tools with smart analysis
+- 5 AI-powered tools via MCP sampling
 - Multi-severity searches
 - Product-specific queries
 - Version comparison tools
@@ -234,6 +246,13 @@ SUPPORT_API=smart_bonding
 
 ## Example Queries
 
+### AI-Powered Queries ✨ NEW
+- "What's the product ID for a Catalyst 9200 24-port switch?"
+- "Categorize this bug: Router crashes during firmware upgrade"
+- "Analyze upgrade risks from IOS-XE 17.9.1 to 17.12.3"
+- "Summarize these bugs for my CallManager upgrade"
+- "Parse this query: show me critical bugs for Catalyst 9200 running 17.9.1"
+
 ### Bug Searches
 - "Search for recent bugs related to 'crash' in Cisco products"
 - "Find bugs for product ID C9300-24P affecting version 17.5.1"
@@ -248,7 +267,7 @@ SUPPORT_API=smart_bonding
 - "Find CVE-2018-0101 security advisory details"
 - "Show me all security issues for Cisco ASR 9000"
 
-### Resource Access ✨ NEW
+### Resource Access
 - "Get cisco://bugs/recent/critical"
 - "Fetch cisco://products/C9300-24P"
 - "Read cisco://security/cve/CVE-2018-0101"
@@ -258,12 +277,12 @@ SUPPORT_API=smart_bonding
 ## Statistics
 
 **API Coverage:** 9/9 Cisco Support APIs (100%)
-**Total Tools:** 56 MCP tools
+**Total Tools:** 61 MCP tools (56 standard + 5 AI-powered)
 **Workflow Prompts:** 11 pre-built templates
 **Resource URIs:** 5 static + 4 template patterns
 **Test Coverage:** 40+ comprehensive tests
 **Active Development:** Since 2024
-**Latest Release:** v1.12.0 (October 2025)
+**Latest Release:** v1.14.0 (October 2025)
 
 ---
 
@@ -301,4 +320,4 @@ Built with:
 
 ---
 
-**Last Updated:** October 23, 2025 | **Version:** 1.12.0 | **Maintained by:** [sieteunoseis](https://github.com/sieteunoseis)
+**Last Updated:** October 27, 2025 | **Version:** 1.14.0 | **Maintained by:** [sieteunoseis](https://github.com/sieteunoseis)
