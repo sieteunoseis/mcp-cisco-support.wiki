@@ -1,6 +1,26 @@
 # Security Guide
 
-The Cisco Support MCP Server implements comprehensive security measures for both local and remote access patterns.
+The Cisco Support MCP Server implements comprehensive security measures for both local and remote access patterns with three authentication modes.
+
+## Authentication Modes
+
+The server supports three authentication types via the `AUTH_TYPE` environment variable:
+
+1. **OAuth 2.1** (`AUTH_TYPE=oauth2.1`) - 🔒 **RECOMMENDED FOR PRODUCTION**
+   - Full OAuth 2.1 authorization server with PKCE support
+   - Fine-grained scope-based access control
+   - Pre-configured and dynamic client registration
+   - Per-request tool filtering based on OAuth scopes
+   - See [OAuth 2.1 Authentication](OAuth-2.1-Authentication) for complete guide
+
+2. **Bearer Token** (`AUTH_TYPE=bearer`) - Simple token authentication
+   - Single shared token for all HTTP requests
+   - Easy setup for development and testing
+   - No scope-based filtering (all tools available)
+
+3. **No Authentication** (`AUTH_TYPE=none`) - ⚠️ Development only
+   - No authentication required (dangerous in production)
+   - Only for trusted local networks
 
 ## Transport Security Modes
 
@@ -10,9 +30,9 @@ The Cisco Support MCP Server implements comprehensive security measures for both
 - **Security**: Inherits security from the host MCP client
 
 ### HTTP Mode (--http)
-- **Bearer Token Authentication** - Required for all HTTP endpoints
+- **Authentication Required** - Bearer token or OAuth 2.1
 - **Use case**: Remote access, web applications, API integration
-- **Security**: Token-based authentication with secure headers
+- **Security**: Token-based or OAuth authentication with secure headers
 
 ## Bearer Token Management
 

@@ -109,7 +109,9 @@
 
 ### Core Features
 
-- [MCP Sampling](MCP-Sampling) ✨ NEW - AI-powered tools using MCP sampling
+- [OAuth 2.1 Authentication](OAuth-2.1-Authentication) 🔒 NEW - Production OAuth server with scope-based access control
+- [TOON Format](TOON-Format) 📝 NEW - Enhanced response formatting for better readability
+- [MCP Sampling](MCP-Sampling) ✨ - AI-powered tools using MCP sampling
 - [MCP Resources](MCP-Resources) - Resource URIs, templates, and usage guide
 - [Progress Notifications](Progress-Notifications) - Real-time updates for long operations
 - [Suggested Search Strategies](Suggested-Search-Strategies) - Best practices for bug searches
