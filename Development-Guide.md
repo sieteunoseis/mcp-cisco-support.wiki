@@ -1,5 +1,3 @@
-# Development Guide
-
 ```bash
 git clone https://github.com/sieteunoseis/mcp-cisco-support.git && cd mcp-cisco-support
 npm ci

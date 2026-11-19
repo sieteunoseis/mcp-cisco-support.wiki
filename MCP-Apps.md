@@ -1,5 +1,3 @@
-# MCP Apps
-
 In clients that support [MCP Apps](https://github.com/modelcontextprotocol/ext-apps) (extension `io.modelcontextprotocol/ui`), results from these tools render as an interactive view:
 
 | Tool | View |

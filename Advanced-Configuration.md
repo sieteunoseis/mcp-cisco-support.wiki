@@ -1,5 +1,3 @@
-# Advanced Configuration
-
 ## Environment variables
 
 | Variable | Default | Purpose |

@@ -1,5 +1,3 @@
-# MCP Resources
-
 Read-only views over the tools, for clients that let you attach context. Each returns the same JSON as the tool.
 
 | URI | Same as |

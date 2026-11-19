@@ -1,5 +1,3 @@
-# Security Guide
-
 - **stdio:** no network listener; the client process owns the credentials.
 - **HTTP:** requires `Authorization: Bearer <token>`, compared in constant time. Tokens in the URL (`?token=`) are rejected. Set `MCP_BEARER_TOKEN` (for example `openssl rand -hex 32`); if it's unset, a random token is generated and printed once.
 - **Binding:** listens on `127.0.0.1` by default. Set `HOST=0.0.0.0` only behind a firewall or reverse proxy (the Docker image does this; publish the port deliberately).

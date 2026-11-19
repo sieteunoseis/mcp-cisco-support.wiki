@@ -1,5 +1,3 @@
-# Upgrading to 3.0
-
 3.0.0 replaces 58 tools with 12. Calling an old name returns an error naming its replacement.
 
 | 2.x tools | 3.0 tool |

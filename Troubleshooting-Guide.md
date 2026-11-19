@@ -1,5 +1,3 @@
-# Troubleshooting Guide
-
 | Symptom | Cause / fix |
 |---------|-------------|
 | `access denied (403) … not entitled to the X API` | Your Cisco API Console app lacks that API. Request access for it. |

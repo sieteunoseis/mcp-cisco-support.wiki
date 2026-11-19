@@ -1,5 +1,3 @@
-# MCP Prompts
-
 Six prompts that turn a common task into a plan using the server's tools. Where a prompt accepts `serial_number`, the model starts with `device_lookup` to find the product.
 
 ## `cisco-incident-investigation`

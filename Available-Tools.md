@@ -1,5 +1,3 @@
-# Available Tools
-
 All tools are read-only. Common arguments:
 
 - `response_format`: `concise` (default) or `detailed`.

@@ -1,5 +1,3 @@
-# Docker Deployment
-
 Image: `ghcr.io/sieteunoseis/mcp-cisco-support` (`linux/amd64`, `linux/arm64`). Tags: `latest` and `vX.Y.Z`. It runs as a non-root user and starts in HTTP mode on `0.0.0.0:3000`.
 
 ```bash
