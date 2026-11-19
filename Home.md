@@ -1,6 +1,6 @@
 # Cisco Support MCP Server
 
-MCP server for the Cisco Support APIs: bugs, security advisories, end-of-life, serial coverage, products, software suggestions, TAC cases and RMAs. Current version: **3.2.0**: MCP protocol 2026-07-28 (TypeScript SDK v2), and 2025-era clients too.
+MCP server for the Cisco Support APIs: bugs, security advisories, end-of-life, serial coverage, products, software suggestions, TAC cases and RMAs. Current version: **3.2.1**: MCP protocol 2026-07-28 (TypeScript SDK v2), and 2025-era clients too.
 
 | Page | What's there |
 |------|--------------|
@@ -15,4 +15,4 @@ MCP server for the Cisco Support APIs: bugs, security advisories, end-of-life, s
 | [Troubleshooting Guide](Troubleshooting-Guide) | Common errors and fixes |
 | [Development Guide](Development-Guide) | Tests, fixtures, releases |
 
-Setup: see the [README](https://github.com/sieteunoseis/mcp-cisco-support#quick-start).
+Setup: see the [README](https://github.com/sieteunoseis/mcp-cisco-support#quick-start). Optional agent skill: `npx skills add sieteunoseis/mcp-cisco-support` ([SKILL.md](https://github.com/sieteunoseis/mcp-cisco-support/blob/main/skills/cisco-support-mcp/SKILL.md)).
