@@ -25,7 +25,8 @@ Search Cisco bugs by exactly one of keyword, product_id, product_series or produ
 | `product_id` | string | Base product ID, e.g. "C9300-48P" or "ISR4431" |
 | `product_series` | string | Full series name, e.g. "Cisco Catalyst 9300 Series Switches" |
 | `product_name` | string | Exact product name, e.g. "Cisco Unified Communications Manager (CallManager)" |
-| `releases` | string | Comma-separated releases, e.g. "17.9.4,17.12.3" (leading zeros are removed). Required with product_series/product_name |
+| `releases` | string | Comma-separated releases, e.g. "17.9.4,17.12.3" (leading zeros are removed). A train such as "17.9" searches the whole train. Required with product_series/product_name |
+| `os_type` | `ios` `iosxe` `nxos` `asa` `ftd` `fxos` `fmc` `aci` | Optional OS of the releases (e.g. iosxe). With a train like "17.9", lets the server offer the exact releases |
 | `release_match` | `affected` `fixed` | Match bugs affecting the releases (default) or fixed in them. "fixed" works with product_series/product_name. default `affected` |
 | `severity` | array of `1` `2` `3` `4` `5` `6` | Severities to include, e.g. ["1","2","3"]. Omit for all |
 | `status` | `O` `F` `T` | O = open, F = fixed, T = terminated |
@@ -159,6 +160,10 @@ eox_get      { "software_releases": "15.4(3)M,IOS" }
 software_get { "product_ids": "ISR4431/K9", "view": "compatible", "current_release": "17.9.4" }
 case_get     { "case_ids": "700000001", "response_format": "detailed" }
 ```
+
+## Exact releases
+
+If a release is partial ("17", "17.9") where Cisco needs an exact one (`psirt_search`, `assess_upgrade`), or Cisco doesn't know it, the server asks the user to pick from Cisco's known releases: the train first when there are many, then the release. `bug_search` with `os_type` treats a train as valid, so it offers the exact releases but lets the user keep the train. Clients without elicitation get the candidates in the result (`needs_exact_release`, or a `release_hint` on train results) and the model asks instead.
 
 ## Tips
 
