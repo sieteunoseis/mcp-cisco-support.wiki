@@ -8,6 +8,7 @@
 | `MCP_BEARER_TOKEN` | random, printed once | Bearer token for HTTP mode |
 | `PORT` / `HOST` | `3000` / `127.0.0.1` | HTTP listen address (`0.0.0.0` in Docker) |
 | `MCP_ALLOWED_ORIGINS` | localhost only | Extra browser origins allowed to call `/mcp`, comma-separated (`*` for any) |
+| `MCP_RATE_LIMIT` | `120` | HTTP requests per minute per client (bearer token, or IP without auth); `0` disables |
 | `DISABLE_GCF_FORMAT` | `false` | `true` returns pretty JSON instead of compact GCF text |
 | `DANGEROUSLY_OMIT_AUTH` | `false` | Disable HTTP auth (local testing only) |
 

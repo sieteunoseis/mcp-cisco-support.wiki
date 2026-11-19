@@ -11,6 +11,7 @@
 | HTTP 401 | Missing or wrong `Authorization: Bearer` header (`?token=` isn't accepted). |
 | HTTP 403 "Origin not allowed" | Browser client on another host: add its origin to `MCP_ALLOWED_ORIGINS`. |
 | Client reports "OAuth / protected resource metadata" failure | There is no OAuth. Configure the client for a bearer token. |
+| HTTP 429 | Over `MCP_RATE_LIMIT` requests per minute; wait for `Retry-After` or raise the limit. |
 | HTTP 405 on `GET /mcp` | Expected: the server is stateless; use `POST /mcp`. |
 | `/sse` returns 404 | Removed in 3.0.0; use Streamable HTTP at `/mcp`. |
 | `SUPPORT_API is no longer used` warning | Remove `SUPPORT_API`; all tools are always available. |
