@@ -1,6 +1,6 @@
 # Cisco Support MCP Server
 
-MCP server for the Cisco Support APIs: bugs, security advisories, end-of-life, serial coverage, products, software suggestions, TAC cases and RMAs. Current version: **3.0.0**.
+MCP server for the Cisco Support APIs: bugs, security advisories, end-of-life, serial coverage, products, software suggestions, TAC cases and RMAs. Current version: **3.1.0**: MCP protocol 2026-07-28 (TypeScript SDK v2), and 2025-era clients too.
 
 | Page | What's there |
 |------|--------------|

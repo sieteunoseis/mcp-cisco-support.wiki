@@ -8,6 +8,7 @@ npm run build       # dist/index.js
 npm run dev         # stdio, auto-reload; npm run dev:http for HTTP
 ```
 
+- **SDK:** MCP TypeScript SDK v2 (`@modelcontextprotocol/server`, `@modelcontextprotocol/node`): low-level `Server` with method-string handlers, `serveStdio` for stdio, `createMcpHandler` for HTTP. Tests use `@modelcontextprotocol/client` (in-memory for 2025-era, a 2026-07-28-pinned client through the handler).
 - **Layout:** `src/tools/` holds the 12 tools (schemas, handlers, output shaping), `src/apis/` the Cisco API clients, `src/http-server.ts` the HTTP transport, and `src/ui/` the MCP Apps view. See [CLAUDE.md](https://github.com/sieteunoseis/mcp-cisco-support/blob/main/CLAUDE.md).
 - **Fixtures:** tests run against responses recorded from the live Cisco APIs (`tests/fixtures/cisco`). When you add or change an endpoint, record a real response, scrub customer data, and trim lists.
 - **Verify live:** Cisco's WADL/OpenAPI files and docs aren't always right (for example the gateway rejects `%2F`, and "no data" comes back as a 404). Check endpoints with real calls.
